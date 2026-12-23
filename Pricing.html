@@ -1,0 +1,117 @@
+<html>
+
+<head>
+<title>
+Pricing page
+</title>
+</head>
+
+<body>
+<link rel="stylesheet" href="Pricing.css">
+<header>
+    <nav>
+ <h2>EcoSmart</h2>
+   <div>
+ <a href="Home.html">Home</a>
+ <a href="Features.html">Features</a>
+ <a href="Pricing.html">Pricing</a>
+ <a href="Contact Us.html">Contact Us</a>
+  </div>
+    </nav>
+  </header>
+  
+  <h2> Pricing Plans for EcoSmart Water Bottles</h2>
+  
+  <p>
+  At EcoSmart Water Bottle, we believe that staying hydrated should not only be affordable but also environmentally responsible. Our innovative bottles are designed to enhance your hydration experience while reducing plastic waste. Explore our pricing options below:
+</p>  
+  
+  <h2><strong>1. Single Bottle Purchase </h2></strong>
+  <p><strong>Description:</strong> Start your eco-friendly journey with our premium EcoSmart Water Bottle. Made from BPA-free stainless steel, it keeps your drinks cold for 24 hours or hot for 12 hours. Choose from a variety of vibrate color and finishes. Ideal for individual seeking a reliable hydration solution.
+  </p>
+
+ 
+ <div class="bottle">
+ <img src="Clear bottle2.jpeg">
+ <p>Select Color:
+    <select onchange="updateTotal(this,25)">
+<option value="25">Blue-R25</option>
+<option value="30">Red-R30<option>
+<option value="35">Green-R35</option>
+</select>
+</p>
+<button onclick="addToCart(25)">Add to Cart</button>
+</div>
+
+<h2>2. Eco-Friendly Duo</h2>
+
+<p><strong>Description:</strong> Share the benefits of sustainable hydration with a friend or family member. This package includes two EcoSmart Bottles in your choice of colours. Perfect. for couples, sibings, or workout buddies commitied to making a postive impact on the planet.
+</p>
+
+<div class="bottle">
+ <img src="Clear bottle3.jpeg">
+<p>Select Color:
+   <select onchange="updateTotal(this,28)">
+<option value="28">Yellow-R28</option>
+<option value="33">Orange-R33<option>
+<option value="38">Purple-R38</option>
+<select>
+ </p>
+ <button onclick="addToCart(28)">Add to Cart</button>
+</div>
+
+<h2>3. Family Pack </h2>
+
+<p><strong>Description:</strong> Equip your entire family with EcoSmart Water Bottles! This pack includes four bottles, ensuring everyone stays hydrated while reducing single-use plastic consumption. Choose a mix of colours to suit each family members style. 
+</p> 
+
+   
+<div class="bottle">
+  <img src="Clear bottle4.jpeg">
+<p>Select Color:
+    <select onchange="updateTotal(this,22)">
+<option value="22">White-R22</option>
+ <option value="27">Grey-R27<option>
+ <option value="32">Bronze-R32</option>
+ </select>
+ </p>
+ <button onclick="addToCart(22)">Add to Cart</button>
+</div>  
+  
+  <div class="cart-total">
+  Total Price:R<span id="totalPrice">0</span>
+  </div>
+  
+  
+<script>
+    let totalPrice = 0;
+
+  function updateTotal(select, price) {
+  const selectedPrice = parseInt(select.value);
+  totalPrice += selectedPrice - price; // Adjust total based on color change
+    document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+  }
+  function addToCart(price) {
+  totalPrice += price;
+  document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+  }
+</script>
+  
+  </div>
+  
+  <footer id="contact">
+ <h3>Contact Us</h3>
+<form onsubmit="return validateForm()">
+<input type="text" placeholder="Your Name" required />
+<input type="email" placeholder="Your Email" required />
+<textarea placeholder="Message" rows="4" required></textarea>
+<label>
+<input type="checkbox" id="terms" required /> I agree to the Terms and Conditions
+</label>
+<button type="submit">Submit</button>
+</form>
+</footer>
+
+</body>
+
+</html>

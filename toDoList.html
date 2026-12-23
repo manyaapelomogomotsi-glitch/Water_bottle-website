@@ -1,0 +1,158 @@
+<html>
+<head>
+    <title>Dynamic To-Do List</title>
+    <style>
+/* General Styling */
+body {
+font-family: Arial, sans-serif;
+margin: 0;
+padding: 0;
+background-color: #f0f8ff;
+text-align: center;
+ }
+h1 {
+ background-color: #4CAF50;
+color: white;
+padding: 15px;
+ margin: 0;
+ }
+ #toDoList {
+ list-style-type: none;
+   padding: 0;
+ }
+#toDoList li {
+   margin: 10px;
+   padding: 10px;
+   background-color: #f9f9f9;
+   border: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  }
+  .deleteButton {
+  background-color: red;
+  color: white;
+  border: none;
+   padding: 5px 10px;
+    cursor: pointer;
+  }
+ .deleteButton:hover {
+  background-color: darkred;
+ }
+ .filterButtons {
+  margin: 15px 0;
+  }
+ .filterButtons button {
+  margin: 5px;
+  padding: 10px 15px;
+  cursor: pointer;
+   }
+   #newToDoInput {
+   margin-top: 10px;
+   padding: 5px;
+   width: 200px;
+ }
+#addButton {
+  margin-left: 5px;
+  padding: 5px 10px;
+  cursor: pointer;
+ background-color: #4CAF50;
+ color: white;
+ border: none;
+  }
+    </style>
+</head>
+<body>
+    <h1>Dynamic To-Do List</h1>
+    <div class="filterButtons">
+  <button id="showAll">Show All</button>
+  <button id="showCompleted">Show Completed</button>
+<button id="showNotCompleted">Show Not Completed</button>
+    </div>
+    <ul id="toDoList"></ul>
+    <input type="text" id="newToDoInput" placeholder="Add a new task..." />
+    <button id="addButton">Add</button>
+
+    <script>
+ const toDoList = document.getElementById("toDoList");
+ const newToDoInput = document.getElementById("newToDoInput");
+ const addButton = document.getElementById("addButton");
+ const showAllButton = document.getElementById("showAll");
+ const showCompletedButton = document.getElementById("showCompleted");
+   const showNotCompletedButton = document.getElementById("showNotCompleted");
+   let toDos = []; // Array to store to-do items locally
+   // Fetch initial to-dos from mock API
+  fetch("https://jsonplaceholder.typicode.com/todos?_limit=10")
+    .then(response => response.json())
+  .then(data => {
+   toDos = data;
+  displayToDos(toDos);
+  });
+
+   // Function to display the to-dos on the page
+   function displayToDos(toDosToDisplay) {
+   toDoList.innerHTML = ""; // Clear the list
+  toDosToDisplay.forEach(toDo => {
+  const listItem = document.createElement("li");
+ const checkBox = document.createElement("input");
+  checkBox.type = "checkbox";
+ checkBox.checked = toDo.completed;
+
+  checkBox.addEventListener("change", () => {
+  toDo.completed = checkBox.checked; // Update status
+  });
+
+  const deleteButton = document.createElement("button");
+  deleteButton.textContent = "Delete";
+  deleteButton.className = "deleteButton";
+
+  deleteButton.addEventListener("click", () => {
+  toDos = toDos.filter(item => item.id !== toDo.id); // Remove task
+ displayToDos(toDos);
+ });
+ listItem.textContent = toDo.title;
+listItem.appendChild(checkBox);
+ listItem.appendChild(deleteButton);
+ toDoList.appendChild(listItem);
+   });
+  }
+
+ / Function to add a new to-do
+ addButton.addEventListener("click", () => {
+  const newToDoTitle = newToDoInput.value.trim();
+if (newToDoTitle) {
+const newToDo = {
+id: Date.now(), // Mock unique ID
+title: newToDoTitle,
+completed: false
+};
+toDos.push(newToDo); // Add to array
+displayToDos(toDos);
+newToDoInput.value = ""; // Clear input
+}
+});
+
+// Filter Event Handlers
+showAllButton.addEventListener("click", () => displayToDos(toDos));
+showCompletedButton.addEventListener("click", () =>
+displayToDos(toDos.filter(toDo => toDo.completed))
+);
+showNotCompletedButton.addEventListener("click", () =>
+displayToDos(toDos.filter(toDo => !toDo.completed))
+);
+
+// Bonus: Persist to-dos using local storage
+window.addEventListener("beforeunload", () => {
+localStorage.setItem("toDos", JSON.stringify(toDos));
+});
+
+window.addEventListener("load", () => {
+const storedToDos = JSON.parse(localStorage.getItem("toDos"));
+if (storedToDos) {
+toDos = storedToDos;
+displayToDos(toDos);
+  }
+});
+    </script>
+</body>
+</html>

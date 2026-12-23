@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>2025 Election Results</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+  /* General Styling */
+  body {
+ font-family: Arial, sans-serif;
+ margin: 0;
+ padding: 0;
+ background-color: #f8f9fa;
+  text-align: center;
+ }
+ header {
+ background-color: #4CAF50;
+ color: white;
+ padding: 15px 20px;
+text-align: center;
+ box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+canvas {
+ margin-top: 20px;
+ }
+footer {
+ background-color: #333;
+ color: white;
+ padding: 20px 0;
+ text-align: center;
+box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.2);
+ }
+    </style>
+</head>
+<body>
+   
+    <header>
+  <h1>2025 Election Results</h1>
+    </header>
+
+   
+    <div>
+<h2>Election Results Breakdown</h2>
+<canvas id="electionChart" width="200" height="200"></canvas>
+    </div>
+
+ 
+    <footer>
+  <p>Data Source: National Election Commission</p>
+    </footer>
+
+    
+    <script>
+ // Election Data
+ const data = {
+ labels: ['DAD (45%)', 'PPP (5%)', 'CCCC (27%)', 'MCD (23%)'],
+ datasets: [{
+ data: [45, 5, 27, 23],
+backgroundColor: ['#FF5733', '#04DD8D', '#27BFBF', '#198A1B'],
+hoverOffset: 4
+ }]
+  };
+ // Configuring the Chart
+const config = {
+ type: 'pie',
+ data: data,
+ options: {
+ plugins: {
+ legend: {
+ display: true,
+ position: 'bottom'
+}
+ }
+ }
+ };
+ // Rendering the Chart
+const electionChart = new Chart(
+document.getElementById('electionChart'),
+config
+);
+</script>
+</body>
+</html>
