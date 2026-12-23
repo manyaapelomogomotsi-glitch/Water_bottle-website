@@ -21,11 +21,12 @@ Features Page
  </header>
   
   <center>
-<video   width="=650" height="650" controls loop>
-  <source src="Video2.mp4" type="video/mp4">
-  <source src="movie.ogg" type="video/ogg">
-</video>
-</center>
+    <div class="feature-gallery" aria-label="EcoSmart product image gallery">
+      <img src="Clear bottle.jpeg" alt="EcoSmart clear bottle">
+      <img src="Clear bottle2.jpeg" alt="EcoSmart blue bottle">
+      <img src="Clear bottle3.jpeg" alt="EcoSmart bottle collection">
+    </div>
+  </center>
 </div>
   
   
@@ -120,7 +121,7 @@ We have something for everyone, and our collection continues to grow. Browse thr
 
 <footer id="contact">
  <h3>Contact Us</h3>
-<form onsubmit="return validateForm()">
+<form onsubmit="validateForm(event)">
 <input type="text" placeholder="Your Name" required />
 <input type="email" placeholder="Your Email" required />
 <textarea placeholder="Message" rows="4" required></textarea>
@@ -130,6 +131,14 @@ We have something for everyone, and our collection continues to grow. Browse thr
 <button type="submit">Submit</button>
 </form>
 </footer>
+
+<script>
+function validateForm(event) {
+  event.preventDefault();
+  alert('Thank you! Your message has been received.');
+  event.currentTarget.reset();
+}
+</script>
 
 </body>
 

@@ -73,10 +73,14 @@ const config = {
  }
  };
  // Rendering the Chart
-const electionChart = new Chart(
-document.getElementById('electionChart'),
-config
-);
+if (typeof Chart === 'undefined') {
+  document.getElementById('electionChart').insertAdjacentHTML(
+    'afterend',
+    '<p>Chart library unavailable. Results: DAD 45%, PPP 5%, CCCC 27%, MCD 23%.</p>'
+  );
+} else {
+  new Chart(document.getElementById('electionChart'), config);
+}
 </script>
 </body>
 </html>

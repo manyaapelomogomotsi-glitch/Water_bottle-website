@@ -36,11 +36,11 @@ Pricing page
  <p>Select Color:
     <select onchange="updateTotal(this,25)">
 <option value="25">Blue-R25</option>
-<option value="30">Red-R30<option>
+<option value="30">Red-R30</option>
 <option value="35">Green-R35</option>
 </select>
 </p>
-<button onclick="addToCart(25)">Add to Cart</button>
+<button onclick="addToCart(25, this)">Add to Cart</button>
 </div>
 
 <h2>2. Eco-Friendly Duo</h2>
@@ -53,11 +53,11 @@ Pricing page
 <p>Select Color:
    <select onchange="updateTotal(this,28)">
 <option value="28">Yellow-R28</option>
-<option value="33">Orange-R33<option>
+<option value="33">Orange-R33</option>
 <option value="38">Purple-R38</option>
-<select>
+ </select>
  </p>
- <button onclick="addToCart(28)">Add to Cart</button>
+ <button onclick="addToCart(28, this)">Add to Cart</button>
 </div>
 
 <h2>3. Family Pack </h2>
@@ -71,11 +71,11 @@ Pricing page
 <p>Select Color:
     <select onchange="updateTotal(this,22)">
 <option value="22">White-R22</option>
- <option value="27">Grey-R27<option>
+ <option value="27">Grey-R27</option>
  <option value="32">Bronze-R32</option>
  </select>
  </p>
- <button onclick="addToCart(22)">Add to Cart</button>
+ <button onclick="addToCart(22, this)">Add to Cart</button>
 </div>  
   
   <div class="cart-total">
@@ -86,14 +86,22 @@ Pricing page
 <script>
     let totalPrice = 0;
 
-  function updateTotal(select, price) {
-  const selectedPrice = parseInt(select.value);
-  totalPrice += selectedPrice - price; // Adjust total based on color change
+  function updateTotal(select, basePrice) {
+    const selectedPrice = parseInt(select.value, 10);
+    select.dataset.currentPrice = selectedPrice;
+  }
+
+  function addToCart(basePrice, button) {
+    const bottle = button.closest('.bottle');
+    const select = bottle?.querySelector('select');
+    totalPrice += select ? parseInt(select.value, 10) : basePrice;
     document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
   }
-  function addToCart(price) {
-  totalPrice += price;
-  document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+
+  function validateForm(event) {
+    event.preventDefault();
+    alert('Thank you! Your message has been received.');
+    event.currentTarget.reset();
   }
 </script>
   
@@ -101,7 +109,7 @@ Pricing page
   
   <footer id="contact">
  <h3>Contact Us</h3>
-<form onsubmit="return validateForm()">
+<form onsubmit="validateForm(event)">
 <input type="text" placeholder="Your Name" required />
 <input type="email" placeholder="Your Email" required />
 <textarea placeholder="Message" rows="4" required></textarea>

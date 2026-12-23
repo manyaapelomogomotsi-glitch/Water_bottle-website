@@ -1,27 +1,55 @@
-<HTML>
-<HEAD>
-<TITLE>JAVAsCRIPT dESTURING Example</TITLE>
-</HEAD>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoSmart Water Home</title>
+  <link rel="stylesheet" href="Home.css">
+</head>
 <body>
-<script>
+  <header>
+    <nav>
+      <h2>EcoSmart</h2>
+      <div>
+        <a href="Home.html">Home</a>
+        <a href="Features.html">Features</a>
+        <a href="Pricing.html">Pricing</a>
+        <a href="Contact Us.html">Contact Us</a>
+      </div>
+    </nav>
+  </header>
 
-   //Traditonal way 
-   const fruit = ['apple', 'banana', 'orange'];
-   const firstFruit = fruit[0];
-   const secondFruit = fruits[1];
-   document.write("<h3>Traditional way<h3>");
-   document.write("first:" + firstFruit + "<br>");
-   document.write("Second: " +secondFruit + "<br>");
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Reusable hydration, made simple</p>
+        <h1>Choose a greener way to stay hydrated.</h1>
+        <p>Explore durable EcoSmart bottles designed to reduce plastic waste and keep every drink ready for the day.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="Pricing.html">Shop bottles</a>
+          <a class="secondary-button" href="Features.html">Explore features</a>
+        </div>
+      </div>
+    </section>
 
+    <section class="gallery" aria-label="EcoSmart bottle collection">
+      <article>
+        <img src="Clear bottle.jpeg" alt="Clear EcoSmart bottle">
+        <h2>Everyday clarity</h2>
+      </article>
+      <article>
+        <img src="recycle.png" alt="Recycling symbol">
+        <h2>Lower plastic waste</h2>
+      </article>
+      <article>
+        <img src="recycle2.png" alt="Reusable bottle recycling icon">
+        <h2>Built for reuse</h2>
+      </article>
+    </section>
+  </main>
 
-   const [first, socond, third] = friuts;
-
-   document.write("<h3>Destructuring way:</h3>");
-   document.write("First: " + first + "<br>");
-   document.write("Second: " + secondFruit + "<br>");
-   document.write("Third: "+ third + "<br>");
-</script>
-
+  <footer>
+    <p>&copy; 2026 EcoSmart Water Home</p>
+  </footer>
 </body>
-
-</HTML>
+</html>

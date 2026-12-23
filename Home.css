@@ -19,12 +19,108 @@ text-decoration: none;
  margin-left: 15px;
  }
 body {
-  background-image: url('Clear bottle5.jpeg');
-  background-repeat: no-repeat;
-  background-attachment: fixed;  
-  background-size: cover;
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4fbff;
+  color: #18304b;
+}
+
+main {
+  min-height: calc(100vh - 180px);
+}
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  padding: 4rem 8%;
   color: white;
+  background:
+    linear-gradient(90deg, rgba(20, 42, 91, 0.92), rgba(20, 42, 91, 0.35)),
+    url('Clear bottle5.jpeg') center 35% / cover no-repeat;
+}
+
+.hero > div {
+  max-width: 620px;
+}
+
+.hero h1 {
+  margin: 0.25rem 0 1rem;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-weight: bold;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.hero-actions a,
+.primary-button,
+.secondary-button {
+  padding: 0.9rem 1.25rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.primary-button {
+  background: #4643cf;
+  color: white;
+}
+
+.secondary-button {
+  background: white;
+  color: #18304b;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 3rem 8%;
+}
+
+.gallery article {
+  overflow: hidden;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 28px rgba(24, 48, 75, 0.12);
+}
+
+.gallery img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+}
+
+.gallery h2 {
+  padding: 0 1rem 1rem;
+}
+
+@media (max-width: 700px) {
+  nav {
+    align-items: flex-start;
+    gap: 1rem;
   }
+
+  nav div {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
 
 
 
